@@ -1,16 +1,14 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>home</ion-title>
-  </ion-toolbar>
-</ion-header>
-
+<!-- crear pagina se hace con el comando -- > ionic g page home --> 
 <ion-content [fullscreen]="true">
-  <h1>Hola {{nombre}}</h1>
-  <div>
-    <label>Edad: 29</label>
-    <br>
-    <label>Correo: stevenparra@gmail.com</label>
-    <br>
-    <label>Profesion: Docente</label>
+  <!-- Interpolacion de datos -->
+  <h1>Hola {{nombre}} Bienvenido</h1>
+  <div class="card">
+    <app-info-usuario></app-info-usuario>
+  </div>
+  <div class="card">
+    <app-info-pago></app-info-pago>
+  </div>
+  <div class="card">
+    <app-info-entrega></app-info-entrega>
   </div>
 </ion-content>

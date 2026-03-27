@@ -1,0 +1,16 @@
+<div>
+
+  <p><strong>Agregar productos</strong></p>
+  <img src="{{ image }}" alt="IMAGEN" class="foto-objeto">
+  <hr>
+    <ion-input [(ngModel)]="id" placeholder="id" ></ion-input>
+    <ion-input [(ngModel)]="title" placeholder="title" ></ion-input>
+    <ion-input [(ngModel)]="price" placeholder="price" ></ion-input>
+    <ion-input [(ngModel)]="description" placeholder="description" ></ion-input>
+    <ion-input [(ngModel)]="category" placeholder="category" ></ion-input>
+    <ion-input [(ngModel)]="rating" placeholder="rating" ></ion-input>
+    <ion-button (click)="agregarProducto()">Agregar producto</ion-button>
+    <hr>
+    <app-lista-products></app-lista-products>
+</div>
+

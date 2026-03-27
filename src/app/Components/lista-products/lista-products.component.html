@@ -1,0 +1,8 @@
+  <div> 
+  <div *ngFor="let producto of Lista">
+    <p> Id:{{producto.id}} </p>
+    <h2> Producto: {{producto.nombre}} </h2>
+    <p> Precio: {{ producto.precio | currency }} </p>
+  </div>
+</div>
+
