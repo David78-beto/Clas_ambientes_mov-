@@ -1,0 +1,11 @@
+
+<p><strong>Información de Entrega:</strong></p>
+<div>
+  <ion-input nombre_completo = "nombre_completo" placeholder="Nombre Completo" [disabled]="bloqueado"></ion-input>
+  <ion-input direccion ="direccion" placeholder="Dirección" [disabled]="bloqueado"></ion-input>
+  <ion-input ciudad ="ciudad" placeholder="Ciudad" [disabled]="bloqueado"></ion-input>
+  <ion-input hora_entrega ="hora_entrega" placeholder="Hora de Entrega" [disabled]="bloqueado"></ion-input>
+  
+  <ion-button (click)="bloquear()">{{bloqueado}}</ion-button>
+</div>
+
