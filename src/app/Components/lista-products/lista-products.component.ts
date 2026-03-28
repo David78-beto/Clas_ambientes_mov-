@@ -1,50 +1,27 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-
+import { IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent } from '@ionic/angular/standalone';
+import { Product } from 'src/app/data/interfaces/products';
+import { ProductsService } from 'src/app/data/services/products.service';
 
 @Component({
   selector: 'app-lista-products',
   templateUrl: './lista-products.component.html',
   styleUrls: ['./lista-products.component.scss'],
   standalone: true,
-  imports: [CommonModule]
+  imports: [CommonModule, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent]
 })
-export class ListaProductsComponent  implements OnInit {
+export class ListaProductsComponent implements OnInit {
 
-  constructor() { }
+  productos: Product[] = [];
 
-  ngOnInit() {}
-  Lista =[
-    {
-      id: 200,
-      nombre: "hp",
-      precio: 2000000
-    },
-    {
-      id: 300,
-      nombre: "lenovo",
-      precio: 3000000
-    },
-    {
-      id: 400,
-      nombre: "dell",
-      precio: 4000000
-    },
-    {
-      id: 500,
-      nombre: "asus",
-      precio: 5000000
-    },
-    {
-      id: 600,
-      nombre: "acer",
-      precio: 6000000
-    },
-    {
-      id: 700,
-      nombre: "macbook",
-      precio: 7000000
-    }
-  ]
+  constructor(private productsService: ProductsService) { }
+
+  ngOnInit() {
+    // Suscribirse a los cambios de productos desde el servicio
+    this.productsService.productos$.subscribe((productosActualizados) => {
+      this.productos = productosActualizados;
+      console.log('Productos actualizados:', this.productos);
+    });
+  }
 }

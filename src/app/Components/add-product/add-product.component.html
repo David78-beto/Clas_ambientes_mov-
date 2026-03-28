@@ -1,16 +1,56 @@
-<div>
+<div class="container">
 
   <p><strong>Agregar productos</strong></p>
-  <img src="{{ image }}" alt="IMAGEN" class="foto-objeto">
+  <img *ngIf="image" [src]="image" alt="Preview" class="foto-objeto" />
   <hr>
-    <ion-input [(ngModel)]="id" placeholder="id" ></ion-input>
-    <ion-input [(ngModel)]="title" placeholder="title" ></ion-input>
-    <ion-input [(ngModel)]="price" placeholder="price" ></ion-input>
-    <ion-input [(ngModel)]="description" placeholder="description" ></ion-input>
-    <ion-input [(ngModel)]="category" placeholder="category" ></ion-input>
-    <ion-input [(ngModel)]="rating" placeholder="rating" ></ion-input>
-    <ion-button (click)="agregarProducto()">Agregar producto</ion-button>
-    <hr>
-    <app-lista-products></app-lista-products>
-</div>
+  
+  <div class="form-group">
+    <label>ID (opcional, se genera automáticamente):</label>
+    <ion-input [(ngModel)]="id" placeholder="ID" type="number"></ion-input>
+  </div>
 
+  <div class="form-group">
+    <label>Título *:</label>
+    <ion-input [(ngModel)]="title" placeholder="Nombre del producto" required></ion-input>
+  </div>
+
+  <div class="form-group">
+    <label>Precio *:</label>
+    <ion-input [(ngModel)]="price" placeholder="Precio" type="number" required></ion-input>
+  </div>
+
+  <div class="form-group">
+    <label>Descripción:</label>
+    <ion-input [(ngModel)]="description" placeholder="Descripción del producto"></ion-input>
+  </div>
+
+  <div class="form-group">
+    <label>Categoría:</label>
+    <ion-input [(ngModel)]="category" placeholder="ej: men's clothing, electronics"></ion-input>
+  </div>
+
+  <div class="form-group">
+    <label>URL Imagen:</label>
+    <ion-input [(ngModel)]="image" placeholder="https://..."></ion-input>
+  </div>
+
+  <div class="form-group">
+    <label>Rating (puntuación):</label>
+    <ion-input [(ngModel)]="rating.rate" placeholder="Ej: 4.5" type="number"></ion-input>
+  </div>
+
+  <div class="form-group">
+    <label>Cantidad de reseñas:</label>
+    <ion-input [(ngModel)]="rating.count" placeholder="Ej: 100" type="number"></ion-input>
+  </div>
+
+  <ion-button expand="block" (click)="agregarProducto()" color="primary">
+    Agregar producto
+  </ion-button>
+  
+  <hr>
+  
+  <p><strong> Lista de productos:</strong></p>
+  <app-lista-products></app-lista-products>
+
+</div>
